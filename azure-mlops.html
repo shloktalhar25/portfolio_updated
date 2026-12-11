@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Weekly ML Model Training on Azure | Shlok Talhar</title>
+  <meta
+    name="description"
+    content="MLOps pipeline for real-time transaction data and automated weekly machine learning model training on Azure."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="blog-body">
+  <header class="blog-header">
+    <div class="container blog-nav">
+      <a href="index.html#projects" class="blog-back">&larr; Back to Portfolio</a>
+      <span class="blog-tag">MLOps &bull; Azure</span>
+    </div>
+  </header>
+
+  <main class="blog-main">
+    <article class="container blog-article">
+      <div class="blog-title-block">
+        <h1>Automatic Weekly Machine Learning Model Training on Real-Time Data Using Azure</h1>
+      </div>
+
+      <div class="blog-meta-lines">
+        <p><strong>Role:</strong> Data Engineer, Data Architect, ML Engineer</p>
+        <p><strong>Things Learnt:</strong> Real-time data streaming, Azure, CI/CD, high-speed data ingestion, and ML model training on Azure</p>
+      </div>
+
+      <figure class="blog-cover">
+        <img src="images/porject_photos/proj4.png" alt="Azure MLOps weekly training architecture" class="is-diagram-cover" />
+      </figure>
+
+      <section class="blog-prose">
+        <p>
+          An MLOps pipeline for real-time transaction data and automated machine learning model training designed for Banking and Fintech organizations.
+        </p>
+        <p>
+          In real-world applications like fraud detection, data is continuously generated at high speed and in massive volumes. This data is raw, unstructured, and arrives as continuous streams rather than clean, static datasets ready for training.
+        </p>
+
+        <h2>The Core Engineering Challenge</h2>
+        <p>
+          The real challenge is not just building a model, but designing a pipeline that can handle this continuous flow. Raw data needs to be processed in real time before it becomes usable. At the same time, triggering model training manually for every incoming event is neither practical nor cost-effective.
+        </p>
+        <p>
+          With millions of records being generated, local systems are simply not sufficient. Training must run on scalable cloud infrastructure, and more importantly, it must happen consistently without manual intervention&mdash;otherwise, models quickly become outdated as new patterns emerge.
+        </p>
+
+        <h2>CI/CD &amp; Automated Weekly Orchestration</h2>
+        <p>
+          From a CI/CD perspective, the problem becomes one of control and orchestration: deciding when to train, how to handle evolving data, and ensuring the entire pipeline runs reliably every time.
+        </p>
+        <p>
+          A structured approach is required where data ingestion runs continuously, transformation happens in real time, and training is triggered at controlled intervals. This balances data freshness with computational efficiency.
+        </p>
+        <p>
+          Over time, models must be retrained, evaluated, and versioned so that only the most effective ones are retained. In this pipeline, the model trains automatically every week on massive volumes of data generated every second.
+        </p>
+        <p>
+          CI/CD in machine learning is not just about automating code execution&mdash;it is about building a system that adapts to continuous data, manages large-scale computation, and maintains model performance over time.
+        </p>
+
+        <h2>Why Data Engineering Matters in Fintech</h2>
+        <p>
+          Data engineering is the foundational technology enabling the modern fintech industry, turning massive volumes of raw financial data into actionable, secure, and real-time insights. By building robust data pipelines and architecture, data engineers in fintech power critical tasks such as real-time fraud detection, personalized financial services, risk management, and regulatory compliance.
+        </p>
+
+        <p class="blog-link-line">
+          LinkedIn Post:
+          <a href="https://lnkd.in/p/dhCusVJq" target="_blank" rel="noopener noreferrer">
+            Read the LinkedIn Post &rarr;
+          </a>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shlok Talhar - Projects | Data &amp; AI Engineer</title>
+  <meta name="description"
+    content="Data Engineering, Analytics, and Agentic AI projects by Shlok Talhar on Azure, Databricks, AutoGen, and LangGraph." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="proj-body">
+  <div class="site-root">
+    <!-- Top Navigation -->
+    <nav aria-label="Primary" class="top-nav proj-nav">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-link">Shlok Talhar | Portfolio</a>
+
+        <div class="nav-desktop">
+          <a href="index.html" class="nav-link">Home</a>
+          <span aria-hidden="true" class="nav-sep">|</span>
+          <a href="projects.html" class="nav-link is-active">Projects</a>
+          <span aria-hidden="true" class="nav-sep">|</span>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <span aria-hidden="true" class="nav-sep">|</span>
+          <a href="Shlok_Talhar_Data_Engineering_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link">
+            Resume
+          </a>
+          <span aria-hidden="true" class="nav-sep">|</span>
+
+          <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sun" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+              </path>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-moon" aria-hidden="true">
+              <path
+                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401">
+              </path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="nav-mobile-actions">
+          <button type="button" id="themeToggleMobile" class="icon-btn" aria-label="Toggle theme">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sun" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+              </path>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-moon" aria-hidden="true">
+              <path
+                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401">
+              </path>
+            </svg>
+          </button>
+
+          <button type="button" id="menuToggle" class="icon-btn" aria-label="Toggle menu" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5h16M4 12h16M4 19h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="Shlok_Talhar_Data_Engineering_Resume.pdf" target="_blank" rel="noopener noreferrer">
+          Resume
+        </a>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <main class="proj-main">
+      <section class="proj-hero">
+        <div class="container">
+          <h1 class="proj-heading">Projects</h1>
+        </div>
+      </section>
+
+      <!-- Stacked Project Boxes: Top Photo Strip + Clean Title Below -->
+      <section class="proj-strips-wrap" aria-label="Projects">
+        <div class="container">
+          <div class="proj-strip-list">
+            <!-- PROJECT 01 -->
+            <article class="proj-strip">
+              <div class="strip-banner">
+                <button type="button" class="strip-photo-btn" data-lightbox-src="images/porject_photos/Project1.png"
+                  data-lightbox-title="Vehicle Fault Detection & Retail Analytics"
+                  aria-label="Open architecture diagram for Vehicle Fault Detection and Retail Analytics">
+                  <img src="images/porject_photos/Project1.png"
+                    alt="Vehicle Fault Detection and Retail Analytics architecture diagram"
+                    class="strip-photo is-diagram" />
+                </button>
+              </div>
+
+              <div class="strip-desc-panel">
+                <h2>Vehicle Fault Detection &amp; Retail Analytics</h2>
+              </div>
+            </article>
+
+            <!-- PROJECT 02 -->
+            <article class="proj-strip">
+              <div class="strip-banner">
+                <button type="button" class="strip-photo-btn" data-lightbox-src="images/porject_photos/project2.jpg"
+                  data-lightbox-title="Oil & Gas Operations AI Solution"
+                  aria-label="Open photo for Oil and Gas Operations AI Solution">
+                  <img src="images/porject_photos/project2.jpg" alt="Oil and gas pumpjacks at sunset"
+                    class="strip-photo" />
+                </button>
+              </div>
+
+              <div class="strip-desc-panel">
+                <h2>Oil &amp; Gas Operations AI Solution</h2>
+              </div>
+            </article>
+
+            <!-- PROJECT 03 -->
+            <article class="proj-strip">
+              <div class="strip-banner">
+                <button type="button" class="strip-photo-btn is-split-media"
+                  data-lightbox-src="images/porject_photos/proj4.png"
+                  data-lightbox-title="Automatic Weekly Machine Learning Model Training on Real-Time Data Using Azure"
+                  aria-label="Open architecture diagram for Automatic Weekly Machine Learning Model Training on Real-Time Data Using Azure">
+                  <img src="images/porject_photos/azure-cloud.svg" alt="Microsoft Azure" class="strip-azure-logo" />
+                  <img src="images/porject_photos/proj4.png"
+                    alt="Architecture diagram for Automatic Weekly Machine Learning Model Training on Real-Time Data Using Azure"
+                    class="strip-photo is-diagram-dark" />
+                </button>
+              </div>
+
+              <div class="strip-desc-panel">
+                <h2>Automatic Weekly Machine Learning Model Training on Real-Time Data Using Azure</h2>
+              </div>
+            </article>
+
+            <!-- PROJECT 04 -->
+            <article class="proj-strip">
+              <div class="strip-banner">
+                <button type="button" class="strip-photo-btn is-split-media is-split-3"
+                  data-lightbox-src="images/porject_photos/workflow.png"
+                  data-lightbox-title="LangGraph Agentic Workflow to Detect Faults in Vehicle and Report to Managers"
+                  aria-label="Open workflow diagram for LangGraph Agentic Workflow to Detect Faults in Vehicle">
+                  <img
+                    src="images/porject_photos/CEVA-Logistics-boosts-low-carbon-fleet-with-23-electric-trucks-in-Europe-1-1024x576.webp"
+                    alt="Electric fleet logistics trucks" class="strip-photo" />
+                  <img src="images/porject_photos/workflow.png"
+                    alt="LangGraph Agentic workflow diagram for vehicle fault detection and manager reporting"
+                    class="strip-photo is-diagram-dark" />
+                  <img src="images/porject_photos/images.png" alt="LangGraph" class="strip-langgraph-logo" />
+                </button>
+              </div>
+
+              <div class="strip-desc-panel">
+                <h2>LangGraph Agentic Workflow to Detect Faults in Vehicle &amp; Report to Managers Real-Time</h2>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Full-Screen Lightbox for Architecture Diagrams & Project Photos -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxCloseBg"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <span id="lightboxTitle">Project Visual</span>
+        <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LangGraph Vehicle Fault Diagnostic Agent | Shlok Talhar</title>
+  <meta
+    name="description"
+    content="Building a Vehicle Fault Diagnostic Agent using LangGraph, RAG, ChromaDB, and Python."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="blog-body">
+  <header class="blog-header">
+    <div class="container blog-nav">
+      <a href="index.html#projects" class="blog-back">&larr; Back to Portfolio</a>
+      <span class="blog-tag">Agentic AI &bull; LangGraph</span>
+    </div>
+  </header>
+
+  <main class="blog-main">
+    <article class="container blog-article">
+      <div class="blog-title-block">
+        <h1>Building a Vehicle Fault Diagnostic Agent Using LangGraph, RAG, and Python</h1>
+      </div>
+
+      <div class="blog-meta-lines">
+        <p><strong>Role:</strong> AI Engineer, Data Engineer</p>
+        <p><strong>Things Learnt:</strong> LangGraph, agentic workflows for vehicle telemetry</p>
+      </div>
+
+      <figure class="blog-cover">
+        <img src="images/porject_photos/workflow.png" alt="LangGraph Vehicle Fault Diagnostic Agent workflow" class="is-diagram-cover" />
+      </figure>
+
+      <section class="blog-prose">
+        <h2>Introduction</h2>
+        <p>
+          Modern vehicles generate large volumes of telemetry data through sensors monitoring engine temperature, coolant levels, fuel consumption, battery health, braking systems, and other critical components.
+        </p>
+        <p>
+          However, collecting telemetry is only one part of the challenge. The real value comes from interpreting this data, identifying potential problems, and presenting actionable diagnostic information.
+        </p>
+        <p>
+          To explore this, I built a Vehicle Fault Diagnostic Agent using LangGraph. The project takes vehicle telemetry as input, analyzes it, retrieves relevant maintenance knowledge, and generates a structured diagnostic report. This is a proof of concept built using synthetic telemetry data to understand how agentic workflows, tool calling, and Retrieval-Augmented Generation (RAG) work together in a practical use case.
+        </p>
+
+        <h2>Project Overview</h2>
+        <p>The diagnostic agent follows a structured workflow:</p>
+        <ol>
+          <li>Retrieve vehicle telemetry from a CSV dataset.</li>
+          <li>Analyze telemetry using Python-based logic.</li>
+          <li>Identify potential faults and abnormal readings.</li>
+          <li>Look up relevant diagnostic trouble codes (DTCs).</li>
+          <li>Retrieve supporting information from a local knowledge base using RAG.</li>
+          <li>Generate a structured diagnostic report using an LLM.</li>
+          <li>Save the report as a JSON file.</li>
+        </ol>
+
+        <h2>Technology Stack</h2>
+        <ul>
+          <li><strong>Python:</strong> Core application development.</li>
+          <li><strong>LangGraph:</strong> Workflow orchestration and state management.</li>
+          <li><strong>LangChain:</strong> LLM integration and tool calling.</li>
+          <li><strong>Groq:</strong> LLM inference.</li>
+          <li><strong>ChromaDB:</strong> Local vector database for knowledge retrieval.</li>
+          <li><strong>Hugging Face Embeddings:</strong> Text embeddings using <code>all-MiniLM-L6-v2</code>.</li>
+          <li><strong>Pandas:</strong> Telemetry data retrieval and processing.</li>
+          <li><strong>JSON:</strong> Structured diagnostic report storage.</li>
+        </ul>
+
+        <h2>Understanding the Workflow</h2>
+        <p>The project uses LangGraph to organize the diagnostic process into nodes and transitions.</p>
+
+        <h3>1. Telemetry Retrieval</h3>
+        <p>
+          The workflow begins by receiving a vehicle ID. A Python tool retrieves the corresponding telemetry records from the CSV dataset, including engine temperature, coolant temperature, engine RPM, oil pressure, coolant level, vehicle speed, engine load, and fault codes.
+        </p>
+
+        <h3>2. Telemetry Analysis</h3>
+        <p>
+          Instead of relying entirely on an LLM to identify abnormal values, I implemented deterministic Python-based analysis. The analysis checks telemetry against predefined thresholds and identifies abnormal conditions&mdash;for example, illustrative POC thresholds of 105&deg;C for engine temperature and 110&deg;C for coolant temperature.
+        </p>
+
+        <h3>3. Diagnostic Tool Calling</h3>
+        <p>
+          The workflow uses LangChain tools to give the agent access to external logic. One implemented tool is <code>lookup_fault_code</code>, which retrieves information about diagnostic trouble codes&mdash;for example, fault code <code>P0217</code> indicating engine coolant over-temperature.
+        </p>
+
+        <h3>4. Knowledge Retrieval Using RAG</h3>
+        <p>
+          To provide additional context, I implemented a local RAG pipeline using ChromaDB. The knowledge base contains maintenance documents covering cooling system fundamentals, cooling system inspection, common cooling system symptoms, and fault code P0217. During diagnosis, the workflow retrieves relevant documents and supplies them to the LLM as supporting context.
+        </p>
+
+        <h3>5. Diagnostic Report Generation</h3>
+        <p>
+          After collecting telemetry, analysis results, fault-code information, and retrieved knowledge, the LLM generates a structured diagnostic report containing the vehicle ID, diagnostic summary, severity, observed evidence, possible causes, recommended checks, safety actions, source notes, and human review requirement&mdash;validated against a structured schema and saved as JSON.
+        </p>
+
+        <h2>Example Output</h2>
+        <p>For the synthetic vehicle <code>VH-001</code>, the workflow identified:</p>
+        <ul>
+          <li>Engine temperature: 121&deg;C</li>
+          <li>Coolant temperature: 125&deg;C</li>
+          <li>Radiator fan: OFF</li>
+          <li>Coolant level: decreased from 85% to 65%</li>
+          <li>Fault code: P0217</li>
+        </ul>
+        <p>
+          The system classified the issue as high severity, generated possible causes, recommended checks, and safety actions, included supporting knowledge-base documents in the source notes, and saved the report locally in the <code>reports/</code> directory.
+        </p>
+
+        <h2>Why LangGraph?</h2>
+        <p>
+          One of the main reasons for choosing LangGraph was its ability to represent an AI application as a stateful workflow. Instead of creating one large LLM prompt, the project separates responsibilities into individual nodes.
+        </p>
+        <p>
+          An important takeaway was that an effective AI agent does not need to delegate every task to an LLM. Deterministic code is often better for calculations and threshold-based checks, while an LLM excels at interpreting context and generating human-readable reports.
+        </p>
+
+        <h2>Conclusion</h2>
+        <p>
+          This project helped me understand how to combine traditional data processing with modern agentic AI architectures. By integrating LangGraph, RAG, tool calling, and structured LLM outputs, I built a small but extensible vehicle diagnostic proof of concept. The goal was not just to build an AI chatbot, but an AI-powered workflow that retrieves data, performs analysis, uses external knowledge, and produces a structured result.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
