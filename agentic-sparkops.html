@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic SparkOps - Shlok Talhar</title>
+  <meta name="description"
+    content="Agentic SparkOps: an AI-powered, cost-aware PySpark optimization IDE. What I built and why." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #242424;
+      --muted: #6b6b6b;
+      --line: #e6e6e6;
+      --accent: #1a56db;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bar {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar-inner {
+      width: min(720px, 90%);
+      margin: 0 auto;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: .9rem;
+    }
+
+    .bar a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .bar a:hover {
+      color: var(--accent);
+    }
+
+    .bar .brand {
+      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    article {
+      width: min(720px, 90%);
+      margin: 0 auto;
+      padding: 56px 0 96px;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.75;
+    }
+
+    .kicker {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin: 0 0 18px;
+    }
+
+    .dek {
+      font-size: 1.3rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+
+    .meta {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: .9rem;
+      color: var(--muted);
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+
+    .meta b {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    h2 {
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: -.01em;
+      line-height: 1.25;
+      margin: 56px 0 14px;
+    }
+
+    h3 {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 36px 0 4px;
+    }
+
+    p {
+      margin: 0 0 1.2em;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 1.2em;
+      padding-left: 1.3em;
+    }
+
+    li {
+      margin-bottom: .6em;
+      padding-left: .2em;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    figure {
+      margin: 32px 0;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    figcaption {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: .85rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    blockquote {
+      margin: 18px 0 24px;
+      padding: 2px 0 2px 20px;
+      border-left: 3px solid var(--ink);
+      font-style: italic;
+      color: #3a3a3a;
+    }
+
+    blockquote p {
+      margin: 0;
+    }
+
+    .label {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 0 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 28px;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: .95rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-weight: 600;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .note {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: .9rem;
+      color: var(--muted);
+      margin-top: -12px;
+    }
+
+    .planned {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: .9rem;
+      color: var(--muted);
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin: 0 0 24px;
+    }
+
+    .end {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: .95rem;
+    }
+
+    .end p {
+      margin: 0 0 10px;
+    }
+
+    .end a {
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .end a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      article {
+        font-size: 1.1rem;
+      }
+
+      table {
+        font-size: .85rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bar">
+    <div class="bar-inner">
+      <span class="brand">Shlok Talhar</span>
+      <a href="index.html#projects">&larr; Back to Projects</a>
+    </div>
+  </div>
+
+  <article>
+    <p class="kicker">Project</p>
+    <h1>Agentic SparkOps : A Knowledge Powered, Cost Aware PySpark Optimization IDE</h1>
+    <p class="dek">A notebook where you run PySpark code and ask an AI assistant to find the parts that waste time or
+      money, and to suggest a better version.</p>
+    <div class="meta"><b>Role:</b> AI Engineer, Data Engineer &nbsp;&middot;&nbsp; <b>Tools:</b> PySpark, FastAPI, AG2
+      (AutoGen), Groq, ChromaDB, SQLite</div>
+
+    <h2>The problem</h2>
+    <p>Spark processes large data by spreading the work over many machines. When a Spark job is written badly, it ends
+      up moving and processing much more data than the answer needs, and on the cloud you pay for every minute of
+      that.</p>
+    <p>Here is a typical case. You have a table of 100 million orders and a table of 10 thousand customers, and you only
+      want completed orders from India. If the code joins the two tables first and filters afterwards, Spark sends all
+      100 million rows across the cluster and then throws most of them away. Filtering first would have moved only a
+      small part of that.</p>
+    <p>Catching this kind of mistake takes experience. You have to read execution plans and know how shuffles,
+      partitions and caching behave. I wanted that help to be inside the notebook, so the mistake is caught before the
+      job runs at full size and the bill arrives. I looked at three things: how much money a job costs, how long it
+      takes, and how much data and memory it moves around.</p>
+
+    <h2>What I built</h2>
+    <p>It is a notebook in the browser, similar to Jupyter or a Databricks notebook, with PySpark running behind it on
+      the same machine. Using it goes like this:</p>
+    <ol>
+      <li>Write PySpark code in a cell and run it. Under the output you see how long it took, how many Spark jobs it
+        started, how much data was shuffled and whether memory spilled to disk.</li>
+      <li>Click <b>Analyze &amp; Optimize</b>. The code is sent to an AI agent.</li>
+      <li>The agent replies with a short summary, the problems it found and why each one matters, a rewritten version
+        of the code, and the assumptions it made.</li>
+      <li>If you agree with it, click <b>Accept &amp; Replace</b> and the new code goes into the cell.</li>
+      <li>Run it yourself and compare the numbers with the first run.</li>
+    </ol>
+    <p>The agent never runs code and never changes a cell on its own. It only makes suggestions, because an AI
+      suggestion can be wrong and you should look at it before it touches your data.</p>
+
+    <figure>
+      <img src="images/porject_photos/autogenproj1.png"
+        alt="A notebook cell with inefficient PySpark code is sent to the SparkOps agent, which returns optimized code with an Accept and Run button" />
+      <figcaption>The bad code on the left goes to the agent, and the optimized code on the right comes back.
+      </figcaption>
+    </figure>
+
+    <h2>An example</h2>
+    <p>For testing, I wrote some PySpark badly on purpose. It read every column of every table, joined the big tables
+      before filtering, calculated a sum, an average and a maximum in three separate passes over the same data, and
+      repartitioned in places where it made no difference. The agent suggested:</p>
+    <ul>
+      <li>Filter first, then join.</li>
+      <li>Read only the columns that are needed.</li>
+      <li>Calculate the sum, average and maximum in one aggregation.</li>
+      <li>Remove the repartitions that do nothing.</li>
+      <li>Broadcast the small customers table, so the large orders table does not have to be shuffled, and turn on
+        Adaptive Query Execution so Spark adjusts its partitions while the job runs.</li>
+    </ul>
+    <p>Broadcasting only works when the small table fits in memory. The agent says this in its list of assumptions, so
+      whoever reviews the suggestion knows what to check.</p>
+
+    <h2>How the agent decides</h2>
+    <p>An AI model that sees only your code can give only general tips. So the agent also gets three other sources of
+      information, shown in the picture below.</p>
+
+    <figure>
+      <img src="images/porject_photos/autogenproj2.png"
+        alt="Three information layers: an optimization knowledge base, execution memory, and current session state" />
+      <figcaption>The three layers of information the agent works from.</figcaption>
+    </figure>
+
+    <p>The first is a set of notes on Spark tuning that covers joins, shuffles, data skew and caching. The agent looks
+      things up in these notes instead of relying only on what the model remembers. This technique is called
+      retrieval-augmented generation, or RAG.</p>
+    <p>The second is the history of earlier runs. If a similar query ran before, the agent can see how much data it
+      shuffled and how long it took.</p>
+    <p>The third is the current session. It holds the problems the agent has found so far in this notebook and which
+      suggestions you accepted, so it remembers what has already been discussed.</p>
+
+    <h2>Where it stands today</h2>
+    <p>It works as a proof of concept on a single machine. The agent describes the expected impact in words and does not
+      promise a number, because a speedup only counts once you have run both versions and measured them. The next
+      things on the list are an automatic before-and-after comparison and reading Spark&rsquo;s own execution plan.</p>
+
+    <h2>Where I wanted to take it</h2>
+
+    <p>The plan is to make it properly cost-aware by splitting the work between three agents and adding a model that
+      predicts how long a job will take.</p>
+
+    <h3>Agent 1: Monitoring</h3>
+    <p>Analyzes Spark execution metrics such as job duration, shuffle data, memory usage, executor failures and task
+      skew.</p>
+    <p class="label">Example output</p>
+    <blockquote>
+      <p>Job 102 took 18 minutes. High shuffle volume and task skew were detected. The workload may benefit from
+        partitioning changes.</p>
+    </blockquote>
+
+    <h3>Agent 2: Optimization</h3>
+    <p>Uses ML predictions and a knowledge base to recommend improvements.</p>
+    <p class="label">Example output</p>
+    <blockquote>
+      <p>Reduce shuffle partitions from 400 to 200 for a controlled test, and enable Adaptive Query Execution if it is
+        currently disabled.</p>
+    </blockquote>
+
+    <h3>Agent 3: Validation</h3>
+    <p>Checks whether the proposed changes are safe and within defined constraints. For example, it should reject
+      recommendations that exceed a compute budget, alter protected production settings, or lack sufficient supporting
+      evidence.</p>
+
+    <h3>Where machine learning fits</h3>
+    <p>A regression model could be trained to predict how long a Spark job will run, based on the characteristics of
+      the workload. Training data would look like this:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Data size (GB)</th>
+          <th>Workers</th>
+          <th>Shuffle (GB)</th>
+          <th>Partitions</th>
+          <th>Runtime (min)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>10</td>
+          <td>2</td>
+          <td>3</td>
+          <td>100</td>
+          <td>8.5</td>
+        </tr>
+        <tr>
+          <td>25</td>
+          <td>4</td>
+          <td>8</td>
+          <td>200</td>
+          <td>12.3</td>
+        </tr>
+        <tr>
+          <td>50</td>
+          <td>4</td>
+          <td>20</td>
+          <td>400</td>
+          <td>19.7</td>
+        </tr>
+        <tr>
+          <td>50</td>
+          <td>8</td>
+          <td>20</td>
+          <td>400</td>
+          <td>11.2</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>A full run, step by step</h3>
+    <p>Take a daily retail ETL pipeline. On the first run it reads 50 GB on 4 Spark workers, takes 20 minutes and costs
+      an estimated $2.00. The monitoring agent records these numbers, and the ML model estimates how other
+      configurations would perform. The optimization agent then suggests trying 6 workers and turning on a suitable
+      Spark optimization. Once that is approved, the next test run happens:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Run</th>
+          <th>Input data</th>
+          <th>Workers</th>
+          <th>Runtime</th>
+          <th>Est. cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>First run</td>
+          <td>50 GB</td>
+          <td>4</td>
+          <td>20 min</td>
+          <td>$2.00</td>
+        </tr>
+        <tr>
+          <td>Second run</td>
+          <td>50 GB</td>
+          <td>6</td>
+          <td>12 min</td>
+          <td>$1.80</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">These numbers are hypothetical.</p>
+    <p>They show the goal, which is to improve speed and cost together instead of just adding more machines. After each
+      run the system compares what actually happened with what the model predicted and saves the result, so later
+      recommendations get better.</p>
+
+    <h3>Using cloud billing and budget knowledge</h3>
+    <p>Right now the agent knows what makes Spark code slow, but it has no idea what anything costs. The next
+      improvement I want to add is to give it that information, so the code it suggests is chosen with a price in mind
+      and not only for speed. Fastest is not always cheapest. Adding more workers usually makes a job faster, and it
+      also makes the bill bigger.</p>
+    <p>The agent would be given three kinds of cost knowledge:</p>
+    <ul>
+      <li>Billing data. What past jobs actually cost, taken from the billing records the cloud provider already keeps,
+        for example Azure Cost Management exports or the billing tables in Databricks. This turns &ldquo;ran 20
+        minutes on 4 workers&rdquo; into a real dollar amount instead of a guess.</li>
+      <li>Budgets. How much a team or a pipeline is allowed to spend per day or per month, and how much of that is
+        already used.</li>
+      <li>Performance and cost history. For each earlier run, how long it took and what it cost under that
+        configuration, so the agent can learn which setups give good results for the money.</li>
+    </ul>
+    <p>When someone clicks Analyze &amp; Optimize, the agent would look at this cost knowledge along with the Spark
+      notes and the run history. It could then show the estimated cost of the original code next to the estimated cost
+      of its suggestion, and choose the version that fits the budget. The validation agent described above would use the
+      same budget to reject any suggestion that spends more than allowed.</p>
+    <p>For example, say a pipeline has a budget of $50 a month and $41 is already spent. A speed-only agent might
+      suggest adding four more workers. A cost-aware agent would see how little budget is left and look for a fix that
+      costs nothing extra first, such as filtering before the join to cut the shuffle. The numbers here are made up to
+      show the idea.</p>
+    <p>As with everything else in this project, these would be estimates. The real saving is confirmed by running the
+      code and checking the actual bill.</p>
+
+    <div class="end">
+      <p><a href="https://github.com/shloktalhar25/databricks_genie_pyspark_optimizer_agent" target="_blank"
+          rel="noopener noreferrer">View the project on GitHub &rarr;</a></p>
+      <p><a href="index.html#projects">&larr; Back to Projects</a></p>
+    </div>
+  </article>
+</body>
+
+</html>
