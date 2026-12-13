@@ -275,9 +275,9 @@
     <p>Spark processes large data by spreading the work over many machines. When a Spark job is written badly, it ends
       up moving and processing much more data than the answer needs, and on the cloud you pay for every minute of
       that.</p>
-    <p>Here is a typical case. You have a table of 100 million orders and a table of 10 thousand customers, and you only
-      want completed orders from India. If the code joins the two tables first and filters afterwards, Spark sends all
-      100 million rows across the cluster and then throws most of them away. Filtering first would have moved only a
+    <p>Here is a typical case. You have a table of 100k orders and a table of 10 thousand customers, and you only
+      want completed orders from US. If the code joins the two tables first and filters afterwards, Spark sends all
+      100k rows across the cluster and then throws most of them away. Filtering first would have moved only a
       small part of that.</p>
     <p>Catching this kind of mistake takes experience. You have to read execution plans and know how shuffles,
       partitions and caching behave. I wanted that help to be inside the notebook, so the mistake is caught before the
