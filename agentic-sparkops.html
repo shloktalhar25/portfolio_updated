@@ -388,7 +388,7 @@
 
     <p>The first is a set of notes on Spark tuning that covers joins, shuffles, data skew and caching. The agent looks
       things up in these notes instead of relying only on what the model remembers. This technique is called
-      retrieval-augmented generation, or RAG.</p>
+      retrieval augmented generation, or RAG.</p>
     <p>The second is the history of earlier runs. If a similar query ran before, the agent can see how much data it
       shuffled and how long it took.</p>
     <p>The third is the current session. It holds the problems the agent has found so far in this notebook and which
@@ -397,11 +397,11 @@
     <h2>Where it stands today</h2>
     <p>It works as a proof of concept on a single machine. The agent describes the expected impact in words and does not
       promise a number, because a speedup only counts once you have run both versions and measured them. The next
-      things on the list are an automatic before-and-after comparison and reading Spark&rsquo;s own execution plan.</p>
+      things on the list are an automatic before and after comparison and reading Spark&rsquo;s own execution plan.</p>
 
     <h2>Where I wanted to take it</h2>
 
-    <p>The plan is to make it properly cost-aware by splitting the work between three agents and adding a model that
+    <p>The plan is to make it properly cost aware by splitting the work between three agents and adding a model that
       predicts how long a job will take.</p>
 
     <h3>Agent 1: Monitoring</h3>
@@ -528,8 +528,8 @@
       notes and the run history. It could then show the estimated cost of the original code next to the estimated cost
       of its suggestion, and choose the version that fits the budget. The validation agent described above would use the
       same budget to reject any suggestion that spends more than allowed.</p>
-    <p><mark>For example, say a pipeline has a budget of $50 a month and $41 is already spent. A speed-only agent might
-        suggest adding four more workers. A cost-aware agent would see how little budget is left and look for a fix that
+    <p><mark>For example, say a pipeline has a budget of $50 a month and $41 is already spent. A speed only agent might
+        suggest adding four more workers. A cost aware agent would see how little budget is left and look for a fix that
         costs nothing extra first, such as filtering before the join to cut the shuffle. The numbers here are made up to
         show the idea.</mark></p>
     <p>As with everything else in this project, these would be estimates. The real saving is confirmed by running the
