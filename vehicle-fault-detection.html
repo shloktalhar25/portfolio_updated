@@ -76,8 +76,8 @@
           same Unity Catalog for data security and governance.
         </p>
         <p>
-          With the data ready and a trained model capable of predicting whether a vehicle might fail&mdash;potentially
-          causing supply chain disruptions and delivery delays&mdash;it was time to connect the dots.
+          With the data ready and a trained model capable of predicting whether a vehicle might fail , potentially
+          causing supply chain disruptions and delivery delays . It was time to connect the dots.
         </p>
 
         <h3>Handling Intermittent Connectivity with Azure IoT Hub</h3>
@@ -103,14 +103,14 @@
         <p>
           This prediction table is monitored with SQL based alerts and notifications. When a vehicle is classified as
           <code>True</code> (indicating upcoming fault risk), managers are notified immediately, and the flagged record
-          is passed to our <strong>LangGraph agentic workflow</strong>&mdash;which understands engine components and
-          vehicle diagnostics&mdash;to recommend actionable fixes and generate a post-mortem report.
+          is passed to our <strong>LangGraph agentic workflow</strong>which understands engine components and
+          vehicle diagnostics , to recommend actionable fixes and generate a post-mortem report.
         </p>
 
         <h2>Batch Processing Pipeline</h2>
         <p>
           For batch data, we used <strong>Azure Data Factory (ADF)</strong> to ingest records from multiple
-          sources&mdash;SQL/NoSQL databases, CRM systems, Excel files, and internal CSV documents&mdash;with scheduled
+          sources: SQL/NoSQL databases, CRM systems, Excel files, and internal CSV documents, with scheduled
           triggers running every day at 3:00 AM so analysts and the BI team start each morning with fresh data.
         </p>
         <p>
@@ -118,8 +118,8 @@
             Silver &rarr; Gold</strong>, all stored as Delta tables with incremental loading.
         </p>
         <p>
-          The <strong>Gold</strong> table powers ad-hoc queries and on demand analysis&mdash;helping analysts track
-          underperforming products or sales trends&mdash;and feeds Databricks Dashboards for near real-time projections
+          The <strong>Gold</strong> table powers ad-hoc queries and on demand analysis helping analysts track
+          underperforming products or sales trends and feeds Databricks Dashboards for near real-time projections
           or Power BI reports.
         </p>
       </section>
