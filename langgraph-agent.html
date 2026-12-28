@@ -93,14 +93,14 @@
         <p>
           Instead of relying entirely on an LLM to identify abnormal values, I implemented deterministic Python based
           analysis. The analysis checks telemetry against predefined thresholds and identifies abnormal
-          conditions&mdash;for example, illustrative POC thresholds of 105&deg;C for engine temperature and 110&deg;C
+          conditions . For example, illustrative POC thresholds of 105&deg;C for engine temperature and 110&deg;C
           for coolant temperature.
         </p>
 
         <h3>3. Diagnostic Tool Calling</h3>
         <p>
           The workflow uses LangChain tools to give the agent access to external logic. One implemented tool is
-          <code>lookup_fault_code</code>, which retrieves information about diagnostic trouble codes&mdash;for example,
+          <code>lookup_fault_code</code>, which retrieves information about diagnostic trouble codes . For example,
           fault code <code>P0217</code> indicating engine coolant over temperature.
         </p>
 
@@ -117,7 +117,7 @@
           After collecting telemetry, analysis results, fault code information, and retrieved knowledge, the LLM
           generates a structured diagnostic report containing the vehicle ID, diagnostic summary, severity, observed
           evidence, possible causes, recommended checks, safety actions, source notes, and human review
-          requirement&mdash;validated against a structured schema and saved as JSON.
+          requirement : validated against a structured schema and saved as JSON.
         </p>
 
         <h2>Example Output</h2>
