@@ -1804,3 +1804,85 @@ body.blog-body {
   display: block;
   object-fit: contain;
 }
+
+
+/* ==========================================================================
+   Internship Experience Section (Blended with Dark Card System)
+   ========================================================================== */
+
+.exp-block {
+  margin-top: 3.5rem;
+}
+
+.exp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.5rem;
+  background-color: #141417;
+  border: 1px solid #27272a;
+  border-left: 4px solid #38bdf8;
+  border-radius: 0.5rem;
+}
+
+.exp-company {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.exp-logo-wrap {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 0.45rem;
+  background-color: #ffffff;
+  padding: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.exp-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.exp-company h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f4f4f5;
+}
+
+.exp-meta {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #a1a1aa;
+}
+
+.exp-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #d4d4d8;
+}
+
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.exp-tags span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.24rem 0.6rem;
+  border-radius: 0.35rem;
+  background-color: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+}
