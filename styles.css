@@ -1710,3 +1710,97 @@ body.blog-body {
   display: inline-block;
   text-decoration: none;
 }
+
+
+/* ==========================================================================
+   Azure Projects Block (Below Databricks Projects)
+   ========================================================================== */
+
+.az-block {
+  margin-top: 3.5rem;
+}
+
+.az-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.az-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.dbx-card.az-card {
+  border-top-color: #0078d4;
+}
+
+.dbx-card.az-card:hover {
+  border-color: #0078d4;
+}
+
+.dbx-card.az-card .dbx-card-head h3 {
+  color: #38bdf8;
+}
+
+.az-more {
+  color: #38bdf8;
+}
+
+
+/* Clean Table & Architecture Flow Block for Blog Pages */
+.blog-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.92rem;
+}
+
+.blog-table th,
+.blog-table td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  border: 1px solid #e4e4e7;
+}
+
+.blog-table th {
+  background-color: #fafafa;
+  font-weight: 700;
+  color: #09090b;
+}
+
+.blog-table td {
+  color: #27272a;
+}
+
+.blog-flow-pre {
+  margin: 0.5rem 0;
+  padding: 1.15rem 1.25rem;
+  background-color: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #18181b;
+  overflow-x: auto;
+}
+
+.az-banner {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 0.35rem;
+  overflow: hidden;
+  border: 1px solid #27272a;
+  background-color: #09090b;
+}
+
+.az-banner img {
+  width: 100%;
+  max-height: 210px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}

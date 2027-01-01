@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploying a Containerized AI Application on Microsoft Azure | Shlok Talhar</title>
+  <meta name="description"
+    content="Taking a locally developed Python application and deploying it as a cloud-hosted system using Docker, Azure Container Registry, Azure Container Apps, and Azure Static Web Apps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="blog-body">
+  <header class="blog-header">
+    <div class="container blog-nav">
+      <a href="index.html#azure" class="blog-back">&larr; Back to Projects</a>
+      <span class="blog-tag">Project &bull; Microsoft Azure</span>
+    </div>
+  </header>
+
+  <main class="blog-main">
+    <article class="container blog-article">
+      <div class="blog-title-block">
+        <h1>Deploying a Containerized AI Application on Microsoft Azure</h1>
+      </div>
+
+      <div class="blog-meta-lines">
+        <p>
+          Taking a locally developed Python application and deploying it as a cloud-hosted system using Docker, Azure
+          Container Registry, Azure Container Apps, and Azure Static Web Apps.
+        </p>
+        <p>
+          <strong>Role:</strong> Cloud Engineer, Backend Developer &middot;
+          <strong>Tools:</strong> Microsoft Azure, Azure Container Apps Express, Azure Static Web Apps, Azure Container
+          Registry, Docker, FastAPI, React, GitHub Actions, Python
+        </p>
+      </div>
+
+      <section class="blog-prose">
+        <h2>The problem</h2>
+        <p>
+          Building an application locally is one thing. Making it accessible over the internet, managing its
+          dependencies, configuring its environment, and deploying it reliably on cloud infrastructure is another.
+        </p>
+        <p>
+          I wanted to understand this transition by taking an existing Python application and deploying it on Microsoft
+          Azure. Rather than deploying the entire application as a single unit, I wanted to separate the frontend and
+          backend, package the backend into a container, and use Azure services to host and connect the different
+          components. The objective was to build an actual cloud deployment workflow while working within the
+          limitations of an Azure for Students subscription.
+        </p>
+
+        <h2>What I built</h2>
+        <p>
+          I deployed a web-based AI application with a React frontend and a Python FastAPI backend. The application
+          itself provides a chat interface backed by a multi-agent workflow, but the main focus of this project was its
+          cloud infrastructure and deployment architecture.
+        </p>
+        <p>
+          I separated the application into two independently hosted components: a React <strong>Frontend</strong> hosted
+          on Azure Static Web Apps, and a Python FastAPI <strong>Backend</strong> packaged into a Docker container and
+          deployed using Azure Container Apps Express. Azure Container Registry was used to store and manage the backend
+          container images.
+        </p>
+
+        <h2>How the deployment works</h2>
+        <p>The deployment process starts locally and moves through several Azure services.</p>
+
+        <h3>1. Preparing the application for deployment</h3>
+        <p>
+          I first structured the application into separate frontend and backend components. The backend was developed
+          using FastAPI, while the frontend used React and Vite. I kept the application configuration outside the source
+          code, using environment variables for settings such as the API endpoint and external service credentials. This
+          allowed the same application code to run locally and in the cloud with different configurations.
+        </p>
+
+        <h3>2. Containerizing the backend with Docker</h3>
+        <p>
+          The backend needed a consistent runtime environment, so I packaged it using Docker. I created a Dockerfile
+          based on Python 3.10, installed the application dependencies, copied the backend source code, and configured
+          Uvicorn to expose the FastAPI application on port 8000. This produced a portable container image that could be
+          deployed without manually installing Python dependencies on the cloud infrastructure.
+        </p>
+
+        <h3>3. Setting up Azure Container Registry</h3>
+        <p>
+          I created an Azure Container Registry to store the backend Docker images. The deployment workflow involved
+          building the Docker image locally, authenticating with Azure Container Registry using the Azure CLI, tagging
+          the image with the registry&rsquo;s login server, pushing the image to ACR, and selecting the image and
+          version during Container Apps deployment.
+        </p>
+        <p>
+          I also worked with image versioning, pushing updated images such as <code>v1</code> and <code>v3</code> as the
+          backend configuration evolved. This made it possible to deploy updated application versions without rebuilding
+          the cloud infrastructure from scratch.
+        </p>
+
+        <h3>4. Deploying the backend on Azure Container Apps</h3>
+        <p>
+          I deployed the containerized FastAPI application using Azure Container Apps Express. The configuration
+          included selecting the container image from Azure Container Registry, enabling public ingress for external API
+          access, matching the target port to the container&rsquo;s Uvicorn port, configuring environment variables,
+          managing secrets for sensitive application credentials, and handling revisions when deploying updated
+          container images.
+        </p>
+        <p>
+          One of the challenges was working with Azure for Students subscription restrictions. Some resource deployments
+          were blocked by regional policies, requiring me to evaluate alternative regions and deployment configurations.
+          I also encountered differences between the standard Container Apps experience and Container Apps Express,
+          which helped me understand the deployment constraints of the selected hosting environment.
+        </p>
+
+        <h3>5. Deploying the frontend using Azure Static Web Apps</h3>
+        <p>
+          For the frontend, I used Azure Static Web Apps. I pushed the project to GitHub and connected the repository to
+          Azure Static Web Apps. The build configuration was:
+        </p>
+
+        <table class="blog-table">
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Configuration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Framework</td>
+              <td>React + Vite</td>
+            </tr>
+            <tr>
+              <td>App location</td>
+              <td><code>./frontend</code></td>
+            </tr>
+            <tr>
+              <td>Output location</td>
+              <td><code>dist</code></td>
+            </tr>
+            <tr>
+              <td>Source control</td>
+              <td>GitHub</td>
+            </tr>
+            <tr>
+              <td>Hosting</td>
+              <td>Azure Static Web Apps</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Azure then built and published the frontend using the repository. This allowed the frontend to be hosted
+          independently of the backend container.
+        </p>
+
+        <h3>6. Connecting the frontend and backend</h3>
+        <p>
+          Once both components were deployed, I configured the frontend to communicate with the backend using its public
+          Azure endpoint. Instead of hardcoding the local development URL, I introduced a production environment
+          variable: <code>VITE_API_BASE_URL</code>.
+        </p>
+        <p>
+          I also updated the FastAPI CORS configuration to allow requests from the deployed Static Web Apps domain. The
+          frontend could then send API requests to the backend hosted on Azure. This stage involved troubleshooting
+          cross-origin requests, checking API responses, and verifying the availability of backend endpoints.
+        </p>
+
+        <h2>Deployment architecture</h2>
+        <p>The final infrastructure separates the frontend, backend, and container image management.</p>
+
+        <figure class="blog-inline-figure">
+          <img src="diagram_azure_deployment.png" alt="Azure Deployment Architecture Diagram" />
+          <figcaption>End-to-end Azure deployment architecture (architecture diagram designed by me)</figcaption>
+        </figure>
+
+
+
+        <p>
+          The frontend and backend have separate deployment lifecycles. The frontend can be updated through GitHub
+          deployments, while backend changes are packaged into a new Docker image and deployed through Azure Container
+          Apps.
+        </p>
+
+        <h2>Challenges I encountered</h2>
+        <p>The deployment process involved several practical cloud engineering challenges.</p>
+
+        <h3>Azure subscription and regional restrictions</h3>
+        <p>
+          Some resource configurations were rejected by Azure policies under my student subscription. I had to explore
+          alternative regions and adapt the deployment approach.
+        </p>
+
+        <h3>Container registry authentication</h3>
+        <p>
+          Initially, Docker could not push images because the registry authentication had expired or was unavailable. I
+          resolved this by authenticating again through Azure CLI and verifying the pushed image tags.
+        </p>
+
+        <h3>Container configuration and networking</h3>
+        <p>
+          I had to ensure that the container&rsquo;s exposed port, Uvicorn listening port, and Azure ingress target port
+          were aligned.
+        </p>
+
+        <h3>Environment variables and secrets</h3>
+        <p>
+          Sensitive configuration needed to be separated from the application source code. I configured Azure Express
+          secrets and referenced them through application environment variables.
+        </p>
+
+        <h3>Frontend and backend integration</h3>
+        <p>
+          After deploying the frontend separately, I updated the production API URL and backend CORS configuration to
+          allow cross-origin communication.
+        </p>
+
+        <h3>Application-level integration</h3>
+        <p>
+          The basic backend endpoints became reachable from the deployed frontend. However, the external Groq API
+          returned HTTP 403 during cloud execution, despite successful local testing. This remains a separate
+          integration issue under investigation.
+        </p>
+
+        <h2>Where it stands today</h2>
+        <p>
+          The core cloud deployment has been completed: the React frontend is hosted on Azure Static Web Apps and
+          connected to GitHub for deployments, the FastAPI backend is containerized using Docker and deployed through
+          Azure Container Apps Express, Docker images are stored in Azure Container Registry, and both the production
+          API endpoint and CORS are configured for communication between the deployed services.
+        </p>
+        <p>
+          The application is publicly accessible, and its basic backend endpoints are reachable. The external LLM
+          integration still needs to be resolved in the deployed environment. Conversation data is currently stored in
+          local JSON storage inside the backend container, so durable cloud persistence is also a planned improvement.
+        </p>
+
+        <h2>What I want to build next</h2>
+        <p>
+          The next stage is to make the deployment more robust and closer to a production architecture. For
+          <strong>Persistent storage</strong>, I plan to move conversation data from local JSON files to Azure Cosmos
+          DB. For <strong>Secrets management</strong>, I want to evaluate Azure Key Vault for centralized application
+          secret management. For <strong>Monitoring</strong>, I want to integrate Azure monitoring and logging to track
+          application health, errors, and request performance. I also plan to add <strong>Authentication</strong> to
+          secure access, adopt <strong>Infrastructure as Code</strong> with Terraform or Bicep to automate Azure
+          resource provisioning, and extend <strong>CI/CD</strong> to automate backend image builds, registry pushes,
+          and container updates.
+        </p>
+        <p>
+          The larger objective is to understand how individual application components, containers, networking, secrets,
+          and deployment workflows come together to form a cloud-hosted application.
+        </p>
+
+        <p class="blog-link-line">
+          <a href="https://github.com/shloktalhar25/azure-agentic-ai-app" target="_blank" rel="noopener noreferrer">
+            View on GitHub &rarr;
+          </a>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
